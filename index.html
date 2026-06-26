@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaustubh Desai - Interactive Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --card-hover: #334155;
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-top: 5px solid var(--accent-1);
+            transition: transform 0.3s ease;
+        }
+
+        header:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-1);
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-bar a {
+            color: var(--accent-2);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-bar a:hover {
+            color: var(--accent-1);
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2.section-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            border-bottom: 3px solid var(--accent-2);
+            padding-bottom: 5px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            background: var(--card-hover);
+            border-left: 4px solid var(--accent-1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .job-title {
+            color: var(--accent-1);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .company-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        ul.task-list {
+            list-style-type: none;
+        }
+
+        ul.task-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        ul.task-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-2);
+            font-weight: bold;
+        }
+
+        /* Skills Badges */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-1);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-badge:hover {
+            background: var(--accent-1);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Grid for Edu & Certs */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .two-col { grid-template-columns: 1fr; }
+            .company-info { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>KAUSTUBH DESAI</h1>
+            <div class="subtitle">ServiceNow Technical Lead | ITSM, CSM, CMDB, CSA</div>
+            <div class="contact-bar">
+                <span>📍 Pune, India</span>
+                <span>📧 <a href="mailto:kaustubhdesai002@gmail.com">kaustubhdesai002@gmail.com</a></span>
+                <span>📞 +91 94233 72022</span>
+                <span>🔗 <a href="https://linkedin.com/in/itskaustubhdesai" target="_blank">LinkedIn Profile</a></span>
+            </div>
+            <p style="margin-top: 25px; color: var(--text-muted); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Experienced ServiceNow Developer with 3.8 years of expertise in ITSM, CSM, CMDB and Workspaces. Skilled in automation, ACLs, and domain separation to deliver scalable, secure, and ITIL-aligned solutions.
+            </p>
+        </header>
+
+        <section>
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="card">
+                <div class="job-title">Technical Lead - ServiceNow</div>
+                <div class="company-info">
+                    <span>InfoCenter - An Insight Company</span>
+                    <span>Apr 2026 - Present</span>
+                </div>
+                <ul class="task-list">
+                    <li>Overseeing team standups to drive effective communication and maintain project alignment.</li>
+                    <li>Address and resolve technical queries, providing expert insights to support team members and clients.</li>
+                    <li>Serve as the dedicated FTE on the primary project, ensuring consistent progress and seamless development and delivery.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="job-title">Senior Consultant - ServiceNow</div>
+                <div class="company-info">
+                    <span>InfoCenter - An Insight Company</span>
+                    <span>Apr 2025 - Apr 2026</span>
+                </div>
+                <ul class="task-list">
+                    <li>Led ITSM and CSM delivery teams in implementing scalable, high-performance solutions, accelerating project delivery timelines.</li>
+                    <li>Delivered comprehensive L2/L3 technical support across multiple teams, maintaining strict SLA compliance and high platform uptime.</li>
+                    <li>Diagnosed and resolved complex ServiceNow issues, optimizing system performance and elevating the end-user experience.</li>
+                    <li>Engineered and deployed CMDB CI maintenance automation within Change Management, increasing data accuracy and reducing manual effort by 30%.</li>
+                    <li>Engineered a comprehensive end-to-end Paid Time Off (PTO) request submission framework, reducing employee processing time by 50%.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="job-title">Consultant - ServiceNow</div>
+                <div class="company-info">
+                    <span>InfoCenter - An Insight Company</span>
+                    <span>Nov 2022 - Mar 2025</span>
+                </div>
+                <ul class="task-list">
+                    <li>Customized and enhanced out-of-the-box ITSM applications utilizing Glide API scripting, advanced ACLs, and tailored system configurations.</li>
+                    <li>Designed custom Service Portal experiences, UI Pages, and Workspaces using UI Builder, HTML, CSS, client-side JavaScript, and AngularJS widgets.</li>
+                    <li>Streamlined service delivery by architecting and automating complex Service Catalog items utilizing Flow Designer and legacy Workflows.</li>
+                    <li>Configured and maintained Domain Separation for multi-tenant architectures, ensuring strict data isolation and robust security protocols.</li>
+                    <li>Deployed and optimized Service Operations Workspace (SOW), Employee Center Pro (EC Pro), and AI Search to significantly improve platform navigation and end-user experience.</li>
+                    <li>Awarded the Spot Award, Pat on the Back, and Certificate of Appreciation for outstanding technical excellence and consistent project delivery impact.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="job-title">ERP Intern - Software Developer & Support</div>
+                <div class="company-info">
+                    <span>Mar 2021 - Jun 2021</span>
+                </div>
+                <ul class="task-list">
+                    <li>Contributed to ERP software development and technical support.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Technical Arsenal</h2>
+            <div class="skills-container">
+                <span class="skill-badge">JavaScript</span>
+                <span class="skill-badge">ITSM</span>
+                <span class="skill-badge">CSM</span>
+                <span class="skill-badge">CMDB</span>
+                <span class="skill-badge">GRC Policy & Acknowledgement</span>
+                <span class="skill-badge">ESC Pro</span>
+                <span class="skill-badge">SOW</span>
+                <span class="skill-badge">Portals & Workspaces</span>
+                <span class="skill-badge">Server/Client-side Scripting</span>
+                <span class="skill-badge">Automation</span>
+                <span class="skill-badge">UI/UX</span>
+                <span class="skill-badge">Leadership</span>
+            </div>
+        </section>
+
+        <div class="two-col">
+            <section>
+                <h2 class="section-title">Education</h2>
+                <div class="card">
+                    <div class="job-title">Master of Computer Applications (MCA)</div>
+                    <div class="company-info" style="margin-bottom: 5px;">
+                        <span>Finolex Academy of Management and Technology</span>
+                    </div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">2021 - 2023 | GPA: 8.2</div>
+                    
+                    <div class="job-title" style="margin-top: 20px;">Bachelor of Computer Applications (BCA)</div>
+                    <div class="company-info" style="margin-bottom: 5px;">
+                        <span>Rayat Shikshan Sanstha's K.B.P. Institute</span>
+                    </div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">2018 - 2021 | GPA: 8.1</div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">Certifications</h2>
+                <div class="card">
+                    <div class="job-title" style="font-size: 1.1rem; margin-bottom: 5px;">Mainline</div>
+                    <ul class="task-list" style="margin-bottom: 15px;">
+                        <li>Certified System Administrator (CSA)</li>
+                    </ul>
+
+                    <div class="job-title" style="font-size: 1.1rem; margin-bottom: 5px;">Micro-Certifications</div>
+                    <ul class="task-list" style="margin-bottom: 15px;">
+                        <li>Application Creator, Flow Designer, UI Builder</li>
+                    </ul>
+
+                    <div class="job-title" style="font-size: 1.1rem; margin-bottom: 5px;">Other</div>
+                    <ul class="task-list">
+                        <li>Integration Hub, Predictive Intelligence</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
